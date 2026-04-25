@@ -46,6 +46,10 @@
 - `docs/modules/运动指标与时序数据模块设计.md`：沉淀指标类型、数据分层、写入链路和查询链路。
 - `docs/modules/AI教练与RAG模块设计.md`：沉淀 AI Coach、RAG、报告生成和安全边界。
 - `docs/modules/SmartForm集成模块设计.md`：沉淀 SmartForm 防腐层、Webhook、同步和字段映射策略。
+- `docs/data-design/业务数据库设计.md`：沉淀业务主库领域划分、核心表方向、事务边界和索引策略。
+- `docs/data-design/时序数据库设计.md`：沉淀 TimescaleDB 分层、写入链路、查询链路和保留策略。
+- `docs/data-design/向量知识库设计.md`：沉淀 RAG 知识来源、文档入库、chunk、embedding 和检索策略。
+- `docs/data-design/数据冷热分层与保留策略.md`：沉淀热/温/冷数据分类、保留周期、降采样和隐私风险。
 - `backend/app/modules/*/README.md`：Python 业务模块骨架说明。
 - `services/go-realtime-gateway/README.md`：Go 实时网关预留说明。
 
@@ -72,6 +76,14 @@
 - 运动指标模块需要从一开始区分原始数据、清洗数据、聚合数据和 session 摘要。
 - AI Coach 和 RAG 必须有输出安全边界，不能把 LLM 作为实时反馈的强依赖。
 - SmartForm 必须作为防腐层，外部字段映射要版本化。
+
+## 阶段六数据设计发现
+
+- 业务主库应优先表达强一致关系和状态，不承载高频时序点。
+- 当前 MySQL 可作为已有基线保留，长期数据设计应面向 PostgreSQL / TimescaleDB 生态。
+- 时序数据必须从 raw、normalized、aggregated、summary 四层开始设计，否则后期存储成本和查询性能会失控。
+- RAG 知识库要记录文档版本、切片版本、embedding 模型版本和来源，避免知识不可追溯。
+- 冷热分层不仅是性能问题，也是成本、隐私和合规问题。
 
 ## 后续需要补充的发现
 

@@ -126,7 +126,7 @@
 
 ### 阶段六：数据设计文档
 
-状态：待开始
+状态：已完成
 
 目标：
 
@@ -134,6 +134,13 @@
 - 设计业务库、时序库、向量库、对象存储和数据生命周期。
 
 建议产物：
+
+- `docs/data-design/业务数据库设计.md`
+- `docs/data-design/时序数据库设计.md`
+- `docs/data-design/向量知识库设计.md`
+- `docs/data-design/数据冷热分层与保留策略.md`
+
+已完成产物：
 
 - `docs/data-design/业务数据库设计.md`
 - `docs/data-design/时序数据库设计.md`
