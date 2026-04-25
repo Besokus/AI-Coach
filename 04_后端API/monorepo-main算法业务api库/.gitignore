@@ -2,6 +2,11 @@
 __pycache__/
 *.pyc
 venv/
+# 日志文件
+logs/
+*.log
+# 技术文档
+docs/
 
 # 敏感文件
 .env
