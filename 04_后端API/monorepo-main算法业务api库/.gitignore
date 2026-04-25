@@ -1,0 +1,7 @@
+# Python缓存文件
+__pycache__/
+*.pyc
+venv/
+
+# 敏感文件
+.env

@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.0        # 使用官方 MySQL 8.0 镜像
+    restart: always         # 服务器或 Docker 重启后自动拉起容器
+    environment:            # 容器初始化时读取的环境变量，值从根目录 .env 文件注入
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}  # root 超级账号密码
+      MYSQL_DATABASE: ${MYSQL_DATABASE}            # 容器首次启动时自动创建的数据库名
+      MYSQL_USER: ${MYSQL_USER}                    # 应用专用账号（仅有 MYSQL_DATABASE 的权限）
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}            # 应用账号密码
+    ports:
+      - "3306:3306"         # 映射格式：宿主机端口:容器端口，允许从本机连接 MySQL
+    volumes:
+      - mysql_data:/var/lib/mysql  # 将容器内数据目录挂载到命名 Volume，容器删除后数据不丢失
+    healthcheck:            # 健康检查：确认 MySQL 真正就绪后才标记服务为 healthy
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$MYSQL_ROOT_PASSWORD"]  # 执行 ping 命令探活
+      interval: 10s         # 每 10 秒检查一次
+      timeout: 5s           # 单次检查超过 5 秒视为失败
+      retries: 5            # 连续失败 5 次才标记为 unhealthy
+
+  redis:
+    image: redis:7-alpine   # 使用轻量版 Redis 7 镜像（基于 Alpine Linux）
+    restart: always         # 服务器或 Docker 重启后自动拉起容器
+    ports:
+      - "6379:6379"         # 映射 Redis 默认端口到宿主机
+    healthcheck:            # 健康检查：确认 Redis 可响应命令后才标记为 healthy
+      test: ["CMD", "redis-cli", "ping"]  # 执行 PING 命令，返回 PONG 则健康
+      interval: 10s         # 每 10 秒检查一次
+      timeout: 5s           # 单次检查超过 5 秒视为失败
+      retries: 5            # 连续失败 5 次才标记为 unhealthy
+
+volumes:
+  mysql_data:               # 声明命名 Volume，由 Docker 统一管理，位于 /var/lib/docker/volumes/
