@@ -50,6 +50,9 @@
 - `docs/data-design/时序数据库设计.md`：沉淀 TimescaleDB 分层、写入链路、查询链路和保留策略。
 - `docs/data-design/向量知识库设计.md`：沉淀 RAG 知识来源、文档入库、chunk、embedding 和检索策略。
 - `docs/data-design/数据冷热分层与保留策略.md`：沉淀热/温/冷数据分类、保留周期、降采样和隐私风险。
+- `docs/api-events/REST接口设计规范.md`：沉淀 REST URL、请求头、响应格式、错误码、幂等和审计规范。
+- `docs/api-events/实时通信接口设计.md`：沉淀 MQTT、WebSocket、SSE、心跳、限流和背压设计。
+- `docs/api-events/内部事件与Topic设计.md`：沉淀 Event Envelope、Topic、分区键、幂等消费、重试、死信和版本策略。
 - `backend/app/modules/*/README.md`：Python 业务模块骨架说明。
 - `services/go-realtime-gateway/README.md`：Go 实时网关预留说明。
 
@@ -84,6 +87,14 @@
 - 时序数据必须从 raw、normalized、aggregated、summary 四层开始设计，否则后期存储成本和查询性能会失控。
 - RAG 知识库要记录文档版本、切片版本、embedding 模型版本和来源，避免知识不可追溯。
 - 冷热分层不仅是性能问题，也是成本、隐私和合规问题。
+
+## 阶段七接口与事件发现
+
+- REST API 应只承载低频业务操作，不承接高频设备指标和长时间流式响应。
+- 高频设备上报更适合 MQTT / Go Gateway，App 训练反馈更适合 WebSocket，AI 问答可优先 SSE。
+- 所有写接口都要考虑 `X-Idempotency-Key`，特别是训练结束、设备绑定、报告生成和 SmartForm Webhook。
+- 内部事件必须统一 Event Envelope，包含 `event_id`、`trace_id`、`idempotency_key`、`partition_key` 和版本字段。
+- Kafka 消费端必须按至少一次投递设计，重复、乱序、延迟都属于正常情况。
 
 ## 后续需要补充的发现
 

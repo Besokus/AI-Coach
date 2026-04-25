@@ -149,7 +149,7 @@
 
 ### 阶段七：接口与事件设计文档
 
-状态：待开始
+状态：已完成
 
 目标：
 
@@ -157,6 +157,12 @@
 - 设计 REST API、WebSocket、MQTT、内部事件和 Topic。
 
 建议产物：
+
+- `docs/api-events/REST接口设计规范.md`
+- `docs/api-events/实时通信接口设计.md`
+- `docs/api-events/内部事件与Topic设计.md`
+
+已完成产物：
 
 - `docs/api-events/REST接口设计规范.md`
 - `docs/api-events/实时通信接口设计.md`

@@ -101,3 +101,11 @@
 - 创建 `docs/data-design/数据冷热分层与保留策略.md`，明确热/温/冷数据分类、保留周期、降采样、归档、成本控制和隐私风险。
 - 更新 `task_plan.md`，将阶段六标记为已完成。
 - 更新 `findings.md`，记录阶段六形成的数据设计发现。
+
+### 阶段七执行记录
+
+- 创建 `docs/api-events/REST接口设计规范.md`，明确 REST URL、HTTP Method、请求头、响应格式、错误码、分页、幂等、限流和审计规范。
+- 创建 `docs/api-events/实时通信接口设计.md`，明确 MQTT、WebSocket、SSE、设备上报、训练反馈、心跳、限流、背压和降级策略。
+- 创建 `docs/api-events/内部事件与Topic设计.md`，明确 Event Envelope、Topic 规划、分区键、幂等消费、重试、死信、事件版本和 Outbox 模式。
+- 更新 `task_plan.md`，将阶段七标记为已完成。
+- 更新 `findings.md`，记录阶段七形成的接口与事件设计发现。
