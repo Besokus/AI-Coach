@@ -13,8 +13,8 @@
 ## 当前状态
 
 ```text
-当前阶段：阶段二 - 详细技术文档沉淀
-总体状态：阶段一主体已完成，正在建立文件化计划流程
+当前阶段：阶段三 - 架构设计文档体系拆分
+总体状态：阶段一和阶段二已完成，当前进入详细架构文档沉淀，不进入具体业务实现
 ```
 
 ## 阶段规划
@@ -33,7 +33,7 @@
 
 ### 阶段二：文件化计划流程
 
-状态：进行中
+状态：已完成
 
 目标：
 
@@ -42,6 +42,7 @@
 - 创建 `progress.md`。
 - 将 planning-with-files 工作流写入 `AGENTS.md`。
 - 后续所有架构工作通过文件持续记录。
+- 将“当前阶段不做具体业务实现，但允许用代码骨架表达架构设计”的约束写入 `AGENTS.md`。
 
 验收标准：
 
@@ -51,7 +52,7 @@
 
 ### 阶段三：架构设计文档体系拆分
 
-状态：待开始
+状态：已完成
 
 目标：
 
@@ -65,9 +66,15 @@
 - `docs/architecture/核心业务数据流设计.md`
 - `docs/architecture/本地部署与后续演进设计.md`
 
+已完成产物：
+
+- `docs/architecture/后端服务拆分设计.md`
+- `docs/architecture/核心业务数据流设计.md`
+- `docs/architecture/本地部署与后续演进设计.md`
+
 ### 阶段四：技术选型和 ADR 决策记录
 
-状态：待开始
+状态：已完成
 
 目标：
 
@@ -82,9 +89,16 @@
 - `docs/decisions/ADR-0003-使用-TimescaleDB-存储运动时序数据.md`
 - `docs/decisions/ADR-0004-使用-Kafka-作为事件总线.md`
 
+已完成产物：
+
+- `docs/decisions/ADR-0001-使用-Go-作为实时接入层.md`
+- `docs/decisions/ADR-0002-使用-Python-承载业务与AI中台.md`
+- `docs/decisions/ADR-0003-使用-TimescaleDB-存储运动时序数据.md`
+- `docs/decisions/ADR-0004-使用-Kafka-作为事件总线.md`
+
 ### 阶段五：业务域设计文档
 
-状态：待开始
+状态：已完成
 
 目标：
 
@@ -93,6 +107,15 @@
 - 明确每个模块的职责、边界、核心实体、状态机、接口和事件。
 
 建议产物：
+
+- `docs/modules/用户与权限模块设计.md`
+- `docs/modules/设备接入与设备管理模块设计.md`
+- `docs/modules/训练计划与训练会话模块设计.md`
+- `docs/modules/运动指标与时序数据模块设计.md`
+- `docs/modules/AI教练与RAG模块设计.md`
+- `docs/modules/SmartForm集成模块设计.md`
+
+已完成产物：
 
 - `docs/modules/用户与权限模块设计.md`
 - `docs/modules/设备接入与设备管理模块设计.md`
@@ -161,4 +184,3 @@
 | --- | --- | --- | --- |
 | 2026-04-25 | 当前目录不是 git 仓库 | 无法执行 git 提交 | 记录限制，后续若初始化 git 再提交 |
 | 2026-04-25 | 当前环境无 `python` / `py` 命令 | 无法运行 Python 编译检查 | 记录限制，后续在有 Python 环境执行 |
-

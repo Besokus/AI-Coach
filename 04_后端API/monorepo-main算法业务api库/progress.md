@@ -49,3 +49,46 @@
 - 已检查暂存清单，未包含 `venv/`、`.env`、`__pycache__/` 或 `.pyc` 文件。
 - 已创建 git 提交，提交信息为：`chore: 提交当前后端项目基线`。
 - 提交正文使用中文详细说明提交范围、用途和排除项。
+
+### 当前开发进度分析
+
+- 当前仓库已经完成两类基线提交：后端架构设计与流程记录、现有后端项目基线。
+- 当前开发阶段不是业务功能实现阶段，而是架构设计和技术文档沉淀阶段。
+- 阶段一“框架和设计固化”已完成主体，包括总体架构、实施计划、模块骨架和 Go 网关说明。
+- 阶段二“文件化计划流程”已完成，包括 `task_plan.md`、`findings.md`、`progress.md` 和 `AGENTS.md` 流程约束。
+- 当前进入阶段三“架构设计文档体系拆分”，下一步应补充 `docs/architecture/`、`docs/decisions/`、`docs/modules/` 等文档体系。
+- 已在 `AGENTS.md` 中补充当前阶段实现边界：不做具体业务实现，但允许用代码骨架、接口契约、DTO、事件模型、抽象接口和注释化示例表达架构设计、技术选型和方案。
+
+### 阶段三执行记录
+
+- 创建 `docs/architecture/后端服务拆分设计.md`，明确四个核心服务边界：Go 实时网关、Python API、Python Worker、Python AI Coach。
+- 创建 `docs/architecture/核心业务数据流设计.md`，沉淀设备实时数据流、训练会话流、报告生成流、AI 问答流、RAG 知识库流、SmartForm 集成流和通知流。
+- 创建 `docs/architecture/本地部署与后续演进设计.md`，明确当前非 Kubernetes 阶段的本地部署、配置、健康检查、日志策略和基础设施演进触发条件。
+- 更新 `task_plan.md`，将阶段三标记为已完成。
+- 更新 `findings.md`，记录阶段三形成的架构发现。
+
+### 阶段四执行记录
+
+- 创建 `docs/decisions/ADR-0001-使用-Go-作为实时接入层.md`，记录 Go 实时入口的背景、候选方案、决策、风险和验证方式。
+- 创建 `docs/decisions/ADR-0002-使用-Python-承载业务与AI中台.md`，记录 Python 承载业务与 AI 中台的取舍。
+- 创建 `docs/decisions/ADR-0003-使用-TimescaleDB-存储运动时序数据.md`，记录 TimescaleDB 作为长期时序数据选型的原因。
+- 创建 `docs/decisions/ADR-0004-使用-Kafka-作为事件总线.md`，记录 Kafka 作为长期事件总线的决策和 Redis Stream 过渡策略。
+- 更新 `task_plan.md`，将阶段四标记为已完成。
+- 更新 `findings.md`，记录阶段四形成的技术决策发现。
+
+### 阶段五执行记录
+
+- 创建 `docs/modules/用户与权限模块设计.md`，明确用户、认证、RBAC、用户画像和审计边界。
+- 创建 `docs/modules/设备接入与设备管理模块设计.md`，明确设备管理和 Go 实时入口的分工。
+- 创建 `docs/modules/训练计划与训练会话模块设计.md`，明确训练状态机、核心实体和训练事件。
+- 创建 `docs/modules/运动指标与时序数据模块设计.md`，明确指标类型、数据分层、写入链路和查询链路。
+- 创建 `docs/modules/AI教练与RAG模块设计.md`，明确 AI Coach、RAG、报告生成和安全边界。
+- 创建 `docs/modules/SmartForm集成模块设计.md`，明确 SmartForm 防腐层、Webhook、同步任务和字段映射版本化。
+- 更新 `task_plan.md`，将阶段五标记为已完成。
+- 更新 `findings.md`，记录阶段五形成的业务域发现。
+
+### 阶段三到阶段五提交记录
+
+- 已创建 git 提交，提交信息为：`docs: 沉淀后端架构决策与业务域设计`。
+- 提交范围包括架构文档、ADR 决策记录、业务域设计文档、当前阶段实现边界和文件化计划记录。
+- 本轮没有进入具体业务实现，没有改动后端运行逻辑。

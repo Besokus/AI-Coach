@@ -16,6 +16,7 @@
 - 消息队列用于削峰、异步解耦和事件重放。
 - 实时反馈链路不强依赖大模型。
 - 训练报告和 AI 问答可使用大模型，但必须支持超时、降级和安全过滤。
+- 当前阶段不做具体业务实现；允许使用代码骨架、接口契约、DTO、事件模型、抽象接口和中文注释化示例来表达架构设计和技术方案。
 
 ## 技术选型发现
 
@@ -32,8 +33,45 @@
 - `AGENTS.md`：后端协作约束、中文文档和提交规则、长期文档维护要求。
 - `docs/后端整体框架与分布式设计.md`：总体架构、技术选型、分布式问题处理。
 - `docs/后端实施计划.md`：阶段化推进计划。
+- `docs/architecture/后端服务拆分设计.md`：明确 Go 实时网关、Python API、Python Worker、Python AI Coach 的职责和边界。
+- `docs/architecture/核心业务数据流设计.md`：沉淀设备实时数据流、训练会话流、报告生成流、AI 问答流、RAG 流和 SmartForm 流。
+- `docs/architecture/本地部署与后续演进设计.md`：明确当前非 Kubernetes 阶段的本地部署方式和后续演进触发条件。
+- `docs/decisions/ADR-0001-使用-Go-作为实时接入层.md`：记录 Go 承载设备实时入口的决策。
+- `docs/decisions/ADR-0002-使用-Python-承载业务与AI中台.md`：记录 Python 承载业务 API、AI Coach、RAG 和 Worker 的决策。
+- `docs/decisions/ADR-0003-使用-TimescaleDB-存储运动时序数据.md`：记录 TimescaleDB 作为长期时序数据选型的决策。
+- `docs/decisions/ADR-0004-使用-Kafka-作为事件总线.md`：记录 Kafka 作为长期事件总线的决策。
+- `docs/modules/用户与权限模块设计.md`：沉淀用户、认证、RBAC、用户画像和审计边界。
+- `docs/modules/设备接入与设备管理模块设计.md`：沉淀设备管理与 Go 实时入口的边界。
+- `docs/modules/训练计划与训练会话模块设计.md`：沉淀训练计划、训练会话状态机和训练事件。
+- `docs/modules/运动指标与时序数据模块设计.md`：沉淀指标类型、数据分层、写入链路和查询链路。
+- `docs/modules/AI教练与RAG模块设计.md`：沉淀 AI Coach、RAG、报告生成和安全边界。
+- `docs/modules/SmartForm集成模块设计.md`：沉淀 SmartForm 防腐层、Webhook、同步和字段映射策略。
 - `backend/app/modules/*/README.md`：Python 业务模块骨架说明。
 - `services/go-realtime-gateway/README.md`：Go 实时网关预留说明。
+
+## 阶段三架构发现
+
+- 当前阶段最合适的服务边界是 `go-realtime-gateway`、`python-api`、`python-worker`、`python-ai-coach` 四类能力，而不是立即拆成大量微服务。
+- 高频实时链路必须和 AI 大模型链路分离，避免 LLM 延迟和失败影响训练实时体验。
+- 训练结束接口应该同步确认状态，异步触发摘要和报告生成。
+- LLM 不应该直接扫描原始高频数据，应先消费结构化训练洞察。
+- 本地阶段不引入 Kubernetes，但需要提前定义健康检查、日志字段、配置策略和基础设施演进触发条件。
+
+## 阶段四技术决策发现
+
+- Go 实时入口的价值在于隔离连接数、吞吐和实时延迟压力，不应承载复杂业务。
+- Python 的核心价值在于业务编排、AI/RAG 生态和数据分析效率，不应硬扛设备高频入口。
+- TimescaleDB 是长期优先方向，但当前阶段不强制改造现有 MySQL 基线。
+- Kafka 是长期事件总线方向，MVP 可用 Redis Stream 过渡，但事件模型必须保持可迁移。
+
+## 阶段五业务域发现
+
+- 用户与权限模块是强一致业务域，应优先保证审计、限流和权限缓存一致性。
+- 设备管理和设备实时接入需要分离：Python 管理设备元数据，Go 承接连接和上报。
+- 训练会话应通过状态机约束，训练结束后异步生成摘要和报告。
+- 运动指标模块需要从一开始区分原始数据、清洗数据、聚合数据和 session 摘要。
+- AI Coach 和 RAG 必须有输出安全边界，不能把 LLM 作为实时反馈的强依赖。
+- SmartForm 必须作为防腐层，外部字段映射要版本化。
 
 ## 后续需要补充的发现
 
@@ -43,4 +81,3 @@
 - SmartForm 的具体接口协议、鉴权方式和字段模型。
 - 设备数据上报频率、数据格式、连接协议和实时反馈目标延迟。
 - 是否存在算法团队已经定义的动作识别结果格式。
-
