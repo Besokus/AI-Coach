@@ -109,3 +109,12 @@
 - 创建 `docs/api-events/内部事件与Topic设计.md`，明确 Event Envelope、Topic 规划、分区键、幂等消费、重试、死信、事件版本和 Outbox 模式。
 - 更新 `task_plan.md`，将阶段七标记为已完成。
 - 更新 `findings.md`，记录阶段七形成的接口与事件设计发现。
+
+### 阶段八执行记录
+
+- 创建 `docs/reliability/并发接入与削峰设计.md`，明确设备上报、WebSocket、报告生成、AI 问答和 SmartForm Webhook 的削峰与限流策略。
+- 创建 `docs/reliability/幂等重试与死信设计.md`，明确幂等键、Redis 短期幂等、数据库唯一约束、消费记录、重试、死信、补偿和 Outbox 模式。
+- 创建 `docs/reliability/熔断降级与超时设计.md`，明确 LLM、Embedding、SmartForm、对象存储、通知等依赖的超时、熔断、降级和舱壁隔离策略。
+- 创建 `docs/reliability/可观测性与故障排查设计.md`，明确结构化日志、指标、链路追踪、告警和典型故障排查路径。
+- 更新 `task_plan.md`，将阶段八标记为已完成。
+- 更新 `findings.md`，记录阶段八形成的可靠性设计发现。

@@ -170,7 +170,7 @@
 
 ### 阶段八：并发与分布式可靠性设计
 
-状态：待开始
+状态：已完成
 
 目标：
 
@@ -178,6 +178,13 @@
 - 系统化设计并发、削峰、限流、幂等、重试、死信、补偿、降级和可观测性。
 
 建议产物：
+
+- `docs/reliability/并发接入与削峰设计.md`
+- `docs/reliability/幂等重试与死信设计.md`
+- `docs/reliability/熔断降级与超时设计.md`
+- `docs/reliability/可观测性与故障排查设计.md`
+
+已完成产物：
 
 - `docs/reliability/并发接入与削峰设计.md`
 - `docs/reliability/幂等重试与死信设计.md`

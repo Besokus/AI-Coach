@@ -53,6 +53,10 @@
 - `docs/api-events/REST接口设计规范.md`：沉淀 REST URL、请求头、响应格式、错误码、幂等和审计规范。
 - `docs/api-events/实时通信接口设计.md`：沉淀 MQTT、WebSocket、SSE、心跳、限流和背压设计。
 - `docs/api-events/内部事件与Topic设计.md`：沉淀 Event Envelope、Topic、分区键、幂等消费、重试、死信和版本策略。
+- `docs/reliability/并发接入与削峰设计.md`：沉淀设备上报、实时连接、报告生成、AI 问答和 Webhook 的削峰策略。
+- `docs/reliability/幂等重试与死信设计.md`：沉淀幂等键、重试策略、死信、补偿任务和 Outbox 模式。
+- `docs/reliability/熔断降级与超时设计.md`：沉淀外部依赖、LLM、SmartForm、通知和实时链路的超时、熔断、降级策略。
+- `docs/reliability/可观测性与故障排查设计.md`：沉淀日志、指标、链路追踪、告警和故障排查路径。
 - `backend/app/modules/*/README.md`：Python 业务模块骨架说明。
 - `services/go-realtime-gateway/README.md`：Go 实时网关预留说明。
 
@@ -95,6 +99,13 @@
 - 所有写接口都要考虑 `X-Idempotency-Key`，特别是训练结束、设备绑定、报告生成和 SmartForm Webhook。
 - 内部事件必须统一 Event Envelope，包含 `event_id`、`trace_id`、`idempotency_key`、`partition_key` 和版本字段。
 - Kafka 消费端必须按至少一次投递设计，重复、乱序、延迟都属于正常情况。
+
+## 阶段八可靠性发现
+
+- 削峰不能只依赖数据库扩容，必须从入口限流、消息队列、Worker 消费和批量写入整条链路设计。
+- 幂等需要多层兜底：请求头、事件 ID、业务唯一键、消费记录和数据库唯一约束。
+- LLM、SmartForm、通知、向量库等外部依赖都必须有超时、熔断和降级；实时链路不能依赖这些慢依赖。
+- 可观测性需要贯穿 REST、WebSocket、设备事件、Kafka、Worker、LLM 和外部调用，核心字段是 `trace_id`、`request_id`、`event_id`、`session_id`。
 
 ## 后续需要补充的发现
 
