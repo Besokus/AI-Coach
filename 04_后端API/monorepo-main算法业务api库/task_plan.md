@@ -226,12 +226,27 @@
 - `backend/app/modules/*/schemas.py` 或等价目录：模块 DTO / Command / Query 骨架。
 - `services/go-realtime-gateway/`：Go 实时网关接口契约说明或占位骨架。
 
+### 阶段十前置：上下文管理规则固化
+
+状态：已完成
+
+目标：
+
+- 明确本项目作为长期执行的 AI Agent 后端项目时应使用哪些 skills 管理上下文。
+- 避免上下文压缩、会话中断或长任务切换导致项目阶段、设计边界、文件路径和面试口径丢失。
+- 将 skills 触发规则、上下文恢复规则、压缩保护清单和读取策略写入 `AGENTS.md`。
+
+已完成产物：
+
+- `AGENTS.md`：新增 `Skills 与上下文管理规则` 章节。
+
 ## 当前决策
 
 - 后端设计沉淀优先，不进入具体业务函数实现。
 - 所有新增后端文档放在后端项目目录内。
 - 后端文档、提交信息、变更说明默认使用中文。
 - 通过 `task_plan.md`、`findings.md`、`progress.md` 记录后端开发和设计流程。
+- 长期任务默认使用 `planning-with-files`、`filesystem-context`、`context-compression`、`context-optimization` 管理上下文。
 
 ## 错误记录
 

@@ -142,3 +142,12 @@
 - 新增 `06_文档资料/币安Java后端面试-AI教练Agent项目包装与问答.md`。
 - 文档明确推荐将项目表达为“后端骨架和核心链路落地阶段”，避免只说架构设计，也避免夸大为生产上线。
 - 文档整理了 Agent、RAG、异步任务、Kafka/RabbitMQ、Redis、MySQL、幂等、死信、降级、QA 排查、CS 问题分类和 Java/Spring Boot 迁移表达等高频追问与回答。
+
+### 上下文管理规则固化记录
+
+- 根据用户要求，检查并选择适合当前长期 AI Agent 后端项目的上下文管理 skills。
+- 确认默认使用 `planning-with-files`、`filesystem-context`、`context-compression`、`context-optimization`。
+- 确认 `context-degradation`、`memory-systems`、`dispatching-parallel-agents` 为按需启用，不作为默认每轮必用。
+- 在 `AGENTS.md` 新增 `Skills 与上下文管理规则`，明确 skills 触发方式、上下文恢复规则、上下文持久化规则、压缩保护清单和读取策略。
+- 更新 `task_plan.md`，新增“阶段十前置：上下文管理规则固化”记录。
+- 更新 `findings.md`，记录长期上下文管理发现。
