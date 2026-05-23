@@ -1,2 +1,11 @@
 # 技术文档
 /06_文档资料/
+
+# IDE
+.vs/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
